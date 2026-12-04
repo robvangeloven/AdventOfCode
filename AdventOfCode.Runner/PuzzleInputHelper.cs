@@ -37,7 +37,7 @@ internal class PuzzleInputHelper
 
         Directory.CreateDirectory(Path.GetDirectoryName(downloadPath)!);
 
-        File.WriteAllText(downloadPath, responseBody.ReplaceLineEndings().TrimEnd());
+        await File.WriteAllTextAsync(downloadPath, responseBody.ReplaceLineEndings().TrimEnd());
 
         Console.WriteLine("Puzzle input successfully fetched.");
     }

@@ -1,4 +1,4 @@
-﻿namespace AdventOfCode.Solutions._2025;
+﻿namespace AdventOfCode.Solutions._2099;
 
 using System.Collections.Generic;
 using AdventOfCode.Attributes;

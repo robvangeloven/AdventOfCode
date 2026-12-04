@@ -5,8 +5,8 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Net.Http.Headers;
 
-var year = 2025;
-var day = 3;
+const int year = 2026;
+const int day = 1;
 
 var host = Host.CreateApplicationBuilder(args);
 
@@ -21,7 +21,6 @@ host.Services.AddHttpClient<PuzzleInputHelper>(client =>
     client.DefaultRequestHeaders.TryAddWithoutValidation(HeaderNames.UserAgent, "github.com/robvangeloven/AdventOfCode by rob@xprtz.net");
 });
 
-host.Services.AddScoped<PuzzleInputHelper>();
 host.Services.AddAdventOfCodeDays();
 
 var app = host.Build();
