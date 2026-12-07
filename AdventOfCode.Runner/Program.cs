@@ -6,7 +6,7 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.Net.Http.Headers;
 
 const int year = 2026;
-const int day = 1;
+const int day = 2;
 
 var host = Host.CreateApplicationBuilder(args);
 
