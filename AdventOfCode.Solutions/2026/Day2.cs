@@ -1,66 +1,62 @@
 ﻿namespace AdventOfCode.Solutions._2026;
 
-using System.Collections.Generic;
-using AdventOfCode.Attributes;
+using Attributes;
 
 [AdventOfCodeDay(2026, 2)]
-internal class DayX : IAdventOfCodeDay
+internal class Day2 : IAdventOfCodeDay
 {
     private char[] _input = [];
+    private const string _pattern = "roygbv";
 
-    public async Task Setup(string puzzleInput)
+    public Task Setup(string puzzleInput)
     {
         _input = puzzleInput.ToCharArray();
+        
+        return Task.CompletedTask;
     }
-
-    private int RunRobot(IEnumerable<char> input)
+    
+    public Task<string> SolvePart1()
     {
         var answer = 0;
-        
-        char[] pattern = ['r', 'o', 'y', 'g', 'b', 'v'];
+
         var patternIndex = 0;
 
-        foreach (var instruction in input)
+        foreach (var instruction in _input)
         {
-            var nextPattern = pattern.IndexOf(instruction);
+            var nextPattern = _pattern.IndexOf(instruction);
             var moves = nextPattern - patternIndex;
 
-            answer += moves switch
-            {
-                0 => pattern.Length,
-                < 0 => pattern.Length + moves,
-                _ => moves,
-            };
+            answer += moves <= 0 ? _pattern.Length + moves : moves;
 
             patternIndex = nextPattern;
         }
         
-        return answer;
+        return Task.FromResult($"{answer}");
     }
 
-    public async Task<string> SolvePart1()
+    public Task<string> SolvePart2()
     {
-        var answer = 0;
+        const string sortPattern = "rvbgyo";
 
-        answer = RunRobot(_input);
+        var answer = _input
+            .CountBy(x => x)
+            .OrderBy(x => sortPattern.IndexOf(x.Key))
+            .Aggregate(
+                (Position: 0, Total: 0),
+                (acc, run) =>
+                {
+                    var nextPatternIndex = _pattern.IndexOf(run.Key);
+                    var moves = nextPatternIndex - acc.Position;
+                    
+                    moves = moves <= 0 ? _pattern.Length + moves : moves;
+
+                    acc.Total += moves + ((run.Value - 1) * _pattern.Length);
+                    acc.Position = nextPatternIndex;
+                    
+                    return acc;
+                },
+                acc => acc.Total);
         
-        return $"{answer}";
-    }
-
-    public async Task<string> SolvePart2()
-    {
-        var answer = 0;
-
-        var input = _input
-            .OrderByDescending(x => x == 'r')
-            .ThenByDescending(x => x == 'v')
-            .ThenByDescending(x => x == 'b')
-            .ThenByDescending(x => x == 'g')
-            .ThenByDescending(x => x == 'y')
-            .ThenByDescending(x => x == '0');
-
-        answer = RunRobot(input);
-
-        return $"{answer}";
+        return Task.FromResult($"{answer}");
     }
 }
